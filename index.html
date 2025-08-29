@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emergency Service Directory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="antialiased bg-green-50 text-slate-800">
+
+  
+  <header class="w-full border-b bg-white shadow">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      
+      <div class="flex items-center gap-2">
+        <img src="assets/logo.png" alt="logo" width="40" height="40">
+        <div class="leading-tight">
+          <div class="font-semibold text-sm">Emergency</div>
+          <div class="text-[11px] -mt-0.5 tracking-wide">Service</div>
+        </div>
+      </div>
+
+      
+      <div class="flex items-center gap-3">
+        
+        <div class="flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-[13px]">
+          <img src="assets/heart.png" alt="fav" width="20" height="20">
+          <span id="favCount">0</span>
+        </div>
+
+        
+        <div class="flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-[13px]">
+          <img src="assets/coin.png" alt="coin" width="20" height="20">
+          <span>100</span>
+        </div>
+
+        
+        <button id="copyBtn"
+          class="rounded-full bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white text-sm px-4 py-1.5 transition">
+          2 Copy
+        </button>
+      </div>
+    </div>
+  </header>
+
+  
+  <section class="w-full">
+    <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-700 text-white">
+      <div class="max-w-6xl mx-auto px-4 py-10 md:py-14 text-center">
+        <img src="assets/logo.png" alt="logo"
+          class="mx-auto mb-4 h-14 w-14 md:h-16 md:w-16 rounded-full border-2 border-emerald-300/50">
+
+        <h1 class="text-xl md:text-3xl font-semibold">
+          Emergency Service Directory
+        </h1>
+        <p class="mt-2 text-xs md:text-sm text-emerald-100 max-w-2xl mx-auto">
+          Government Emergency Services at Your Fingertip – A Project by
+          <span class="font-medium">Government of the People's Republic of Bangladesh</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  
+  <main class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-4">
+
+    
+    <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      
+      <div class="bg-white rounded-2xl shadow-md p-4 relative">
+        <button onclick="toggleFavourite('National Emergency','999', this)" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-xl">❤️</button>
+        <div class="flex items-center gap-2">
+          <img src="assets/emergency.png" class="w-8 h-8">
+          <div>
+            <h2 class="font-bold text-lg">National Emergency</h2>
+            <p class="text-gray-500 text-sm">National Emergency Number</p>
+          </div>
+        </div>
+        <p class="text-2xl font-bold mt-2">999</p>
+        <div class="flex gap-2 mt-3">
+          <button onclick="copyNumber('999')" class="px-3 py-1 rounded-lg border">📋 Copy</button>
+          <button onclick="makeCall('National Emergency','999')" class="px-3 py-1 rounded-lg bg-green-500 text-white">📞 Call</button>
+        </div>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl shadow-md p-4 relative">
+        <button onclick="toggleFavourite('Police','100', this)" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-xl">❤️</button>
+        <div class="flex items-center gap-2">
+          <img src="assets/police.png" class="w-8 h-8">
+          <div>
+            <h2 class="font-bold text-lg">Police</h2>
+            <p class="text-gray-500 text-sm">Bangladesh Police</p>
+          </div>
+        </div>
+        <p class="text-2xl font-bold mt-2">100</p>
+        <div class="flex gap-2 mt-3">
+          <button onclick="copyNumber('100')" class="px-3 py-1 rounded-lg border">📋 Copy</button>
+          <button onclick="makeCall('Police','100')" class="px-3 py-1 rounded-lg bg-green-500 text-white">📞 Call</button>
+        </div>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl shadow-md p-4 relative">
+        <button onclick="toggleFavourite('Fire Service','101', this)" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-xl">❤️</button>
+        <div class="flex items-center gap-2">
+          <img src="assets/fire-service.png" class="w-8 h-8">
+          <div>
+            <h2 class="font-bold text-lg">Fire Service</h2>
+            <p class="text-gray-500 text-sm">Emergency Fire Service</p>
+          </div>
+        </div>
+        <p class="text-2xl font-bold mt-2">101</p>
+        <div class="flex gap-2 mt-3">
+          <button onclick="copyNumber('101')" class="px-3 py-1 rounded-lg border">📋 Copy</button>
+          <button onclick="makeCall('Fire Service','101')" class="px-3 py-1 rounded-lg bg-green-500 text-white">📞 Call</button>
+        </div>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl shadow-md p-4 relative">
+        <button onclick="toggleFavourite('Ambulance','102', this)" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-xl">❤️</button>
+        <div class="flex items-center gap-2">
+          <img src="assets/ambulance.png" class="w-8 h-8">
+          <div>
+            <h2 class="font-bold text-lg">Ambulance</h2>
+            <p class="text-gray-500 text-sm">Emergency Ambulance</p>
+          </div>
+        </div>
+        <p class="text-2xl font-bold mt-2">102</p>
+        <div class="flex gap-2 mt-3">
+          <button onclick="copyNumber('102')" class="px-3 py-1 rounded-lg border">📋 Copy</button>
+          <button onclick="makeCall('Ambulance','102')" class="px-3 py-1 rounded-lg bg-green-500 text-white">📞 Call</button>
+        </div>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl shadow-md p-4 relative">
+        <button onclick="toggleFavourite('Child Helpline','1098', this)" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-xl">❤️</button>
+        <div class="flex items-center gap-2">
+          <img src="assets/brac.png" class="w-8 h-8">
+          <div>
+            <h2 class="font-bold text-lg">Child Helpline</h2>
+            <p class="text-gray-500 text-sm">For Child Protection</p>
+          </div>
+        </div>
+        <p class="text-2xl font-bold mt-2">1098</p>
+        <div class="flex gap-2 mt-3">
+          <button onclick="copyNumber('1098')" class="px-3 py-1 rounded-lg border">📋 Copy</button>
+          <button onclick="makeCall('Child Helpline','1098')" class="px-3 py-1 rounded-lg bg-green-500 text-white">📞 Call</button>
+        </div>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl shadow-md p-4 relative">
+        <button onclick="toggleFavourite('Women Helpline','109', this)" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-xl">❤️</button>
+        <div class="flex items-center gap-2">
+          <img src="assets/emergency.png" class="w-8 h-8">
+          <div>
+            <h2 class="font-bold text-lg">Women Helpline</h2>
+            <p class="text-gray-500 text-sm">Violence Against Women</p>
+          </div>
+        </div>
+        <p class="text-2xl font-bold mt-2">109</p>
+        <div class="flex gap-2 mt-3">
+          <button onclick="copyNumber('109')" class="px-3 py-1 rounded-lg border">📋 Copy</button>
+          <button onclick="makeCall('Women Helpline','109')" class="px-3 py-1 rounded-lg bg-green-500 text-white">📞 Call</button>
+        </div>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl shadow-md p-4 relative">
+        <button onclick="toggleFavourite('Disaster Service','1090', this)" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-xl">❤️</button>
+        <div class="flex items-center gap-2">
+          <img src="assets/ambulance.png" class="w-8 h-8">
+          <div>
+            <h2 class="font-bold text-lg">Disaster Service</h2>
+            <p class="text-gray-500 text-sm">Natural Disaster Help</p>
+          </div>
+        </div>
+        <p class="text-2xl font-bold mt-2">1090</p>
+        <div class="flex gap-2 mt-3">
+          <button onclick="copyNumber('1090')" class="px-3 py-1 rounded-lg border">📋 Copy</button>
+          <button onclick="makeCall('Disaster Service','1090')" class="px-3 py-1 rounded-lg bg-green-500 text-white">📞 Call</button>
+        </div>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl shadow-md p-4 relative">
+        <button onclick="toggleFavourite('Road Accident','199', this)" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-xl">❤️</button>
+        <div class="flex items-center gap-2">
+          <img src="assets/Bangladesh-Railway.png" class="w-8 h-8">
+          <div>
+            <h2 class="font-bold text-lg">Road Accident</h2>
+            <p class="text-gray-500 text-sm">Accident Emergency</p>
+          </div>
+        </div>
+        <p class="text-2xl font-bold mt-2">199</p>
+        <div class="flex gap-2 mt-3">
+          <button onclick="copyNumber('199')" class="px-3 py-1 rounded-lg border">📋 Copy</button>
+          <button onclick="makeCall('Road Accident','199')" class="px-3 py-1 rounded-lg bg-green-500 text-white">📞 Call</button>
+        </div>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl shadow-md p-4 relative">
+        <button onclick="toggleFavourite('Health Service','16263', this)" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 text-xl">❤️</button>
+        <div class="flex items-center gap-2">
+          <img src="assets/brac.png" class="w-8 h-8">
+          <div>
+            <h2 class="font-bold text-lg">Health Service</h2>
+            <p class="text-gray-500 text-sm">Government Health Line</p>
+          </div>
+        </div>
+        <p class="text-2xl font-bold mt-2">16263</p>
+        <div class="flex gap-2 mt-3">
+          <button onclick="copyNumber('16263')" class="px-3 py-1 rounded-lg border">📋 Copy</button>
+          <button onclick="makeCall('Health Service','16263')" class="px-3 py-1 rounded-lg bg-green-500 text-white">📞 Call</button>
+        </div>
+      </div>
+
+    </div>
+
+    
+    <div class="space-y-6">
+      
+      <div class="bg-white rounded-2xl shadow-md p-4">
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="font-bold text-lg">📜 Call History</h2>
+          <button onclick="clearHistory()" class="px-2 py-1 rounded-lg bg-red-500 text-white text-sm">Clear</button>
+        </div>
+        <ul id="callHistory" class="text-sm space-y-2 text-gray-700"></ul>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl shadow-md p-4">
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="font-bold text-lg">❤️ Favourite List</h2>
+          <button onclick="clearFavourites()" class="px-2 py-1 rounded-lg bg-red-500 text-white text-sm">Clear</button>
+        </div>
+        <ul id="favouriteList" class="text-sm space-y-2 text-gray-700"></ul>
+      </div>
+    </div>
+  </main>
+
+  
+  <script>
+    // Header Copy Button
+    (function () {
+      const btn = document.getElementById('copyBtn');
+      const textToCopy =
+        "Emergency Service Directory — Government of the People's Republic of Bangladesh";
+
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => (btn.textContent = prev), 1200);
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = textToCopy;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          const prev = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => (btn.textContent = prev), 1200);
+        }
+      });
+    })();
+
+    // Copy Number
+    function copyNumber(number) {
+      navigator.clipboard.writeText(number);
+      alert("Copied: " + number);
+    }
+
+    // Call History
+    function makeCall(name, number) {
+      const history = document.getElementById("callHistory");
+      const time = new Date().toLocaleTimeString();
+      const li = document.createElement("li");
+      li.textContent = `${name} (${number}) - ${time}`;
+      history.prepend(li);
+    }
+    function clearHistory() {
+      document.getElementById("callHistory").innerHTML = "";
+    }
+
+    // Favourites
+    let favourites = {};
+    function toggleFavourite(name, number, btn) {
+      const key = name.replace(/\s/g,'') + number;
+      const favList = document.getElementById("favouriteList");
+
+      if (favourites[key]) {
+        delete favourites[key];
+        document.getElementById("fav-" + key).remove();
+        btn.classList.remove("text-red-500");
+        document.getElementById("favCount").textContent = Object.keys(favourites).length;
+        alert(name + " removed from Favourites");
+      } else {
+        favourites[key] = true;
+        const li = document.createElement("li");
+        li.id = "fav-" + key;
+        li.textContent = `${name} (${number})`;
+        favList.appendChild(li);
+        btn.classList.add("text-red-500");
+        document.getElementById("favCount").textContent = Object.keys(favourites).length;
+        alert(name + " added to Favourites");
+      }
+    }
+    function clearFavourites() {
+      favourites = {};
+      document.getElementById("favouriteList").innerHTML = "";
+      document.getElementById("favCount").textContent = "0";
+    }
+  </script>
+</body>
+</html>
